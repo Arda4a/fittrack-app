@@ -1203,7 +1203,7 @@
             const miktar = document.getElementById('suMiktar').value;
             const userId = localStorage.getItem('kullaniciID');
 
-            fetch('http://localhost:3000/api/su-ekle', {
+            fetch('https://fittrack-backend-1sgq.onrender.com/api/kalori-ekle', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
