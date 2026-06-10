@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | Programlar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-pink: #ff007f;
+            --pink-glow: rgba(255, 0, 127, 0.4);
+            --dark-bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-gray: #b0b0b0;
+        }
+        
+        body.light-mode {
+            --dark-bg: #f4f4f4;
+            --card-bg: rgba(0, 0, 0, 0.03);
+            background-color: #f4f4f4;
+            color: #1a1a1a;
+        }
+        
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        body.light-mode .stat-card,
+        body.light-mode .day-card {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        body.light-mode .stat-card p {
+            background: none;
+            -webkit-text-fill-color: #1a1a1a;
+        }
+        
+        body.light-mode .meal-box {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        
+        body.light-mode .meal-box:hover {
+            background: rgba(0, 0, 0, 0.06);
+        }
+        
+        body.light-mode .macros b {
+            color: #333;
+        }
+        
+        body.light-mode h1,
+        body.light-mode h3 {
+            color: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+        
+        .glow-1 {
+            background: var(--primary-pink);
+            top: -10%;
+            left: -5%;
+        }
+        
+        .glow-2 {
+            background: #444;
+            bottom: 5%;
+            right: 5%;
+        }
+        
+        @keyframes move {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(80px, 80px);
+            }
+        }
+        
+        header {
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--primary-pink);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-card h4 {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card p {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff007f, #b30059);
+            box-shadow: 0 0 20px var(--pink-glow);
+            transition: 1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+        
+        .hero-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .goal-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .goal-btn {
+            padding: 14px 30px;
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            background: var(--card-bg);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.4s;
+        }
+        
+        .goal-btn.active {
+            background: var(--primary-pink);
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 0 30px var(--pink-glow);
+            border-color: var(--primary-pink);
+        }
+        
+        .program-display {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-display.show {
+            display: grid;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .day-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 30px;
+        }
+        
+        .day-card h3 {
+            color: var(--primary-pink);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+        
+        .meal-box {
+            margin-bottom: 18px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .meal-box:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .meal-box.completed {
+            background: rgba(0, 255, 136, 0.05);
+            border-color: rgba(0, 255, 136, 0.2);
+            opacity: 0.5;
+        }
+        
+        .meal-box span {
+            font-size: 0.7rem;
+            color: var(--primary-pink);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        
+        .meal-box p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+        
+        .macros {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+        
+        .macros b {
+            color: #fff;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 60px;
+            padding-bottom: 40px;
+        }
+        
+        .back-link a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .back-link a:hover {
+            color: var(--primary-pink);
+        }
+        
+        .pro-upsell {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--primary-pink);
+            border-radius: 30px;
+        }
+        
+        .pro-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: var(--primary-pink);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+        
+        .pro-btn:hover {
+            box-shadow: 0 0 20px var(--pink-glow);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <header>
+        <a href="program.html" class="logo">FIT<span>TRACK</span></a>
+
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <a href="#" id="theme-toggle" style="color: white; font-size: 1.1rem; cursor: pointer;"><i class="fas fa-sun" id="theme-icon"></i></a>
+
+            <div style="font-size: 0.75rem; color: var(--text-gray); border: 1px solid var(--glass-border); padding: 5px 12px; border-radius: 50px; display: flex; align-items: center; gap: 6px;">
+                <i class="fas fa-gem" style="color: var(--primary-pink);"></i>
+                <span id="user-name">YÜKLENİYOR...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="stat-card">
+            <h4 id="goal-label">Günlük İlerleme</h4>
+            <p id="kcal-text">0 / 2,000 kcal</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="kcal-bar"></div>
+            </div>
+        </div>
+
+        <div class="hero-text">
+            <h1>Beslenme Programın</h1>
+            <p style="color: var(--text-gray);">Senin hedeflerin, senin kuralların.</p>
+        </div>
+
+        <div class="goal-selector">
+            <button class="goal-btn" onclick="initProgram('kilo-ver', this)">Kilo Ver</button>
+            <button class="goal-btn" onclick="initProgram('kas-yap', this)">Kas Yap</button>
+            <button class="goal-btn" onclick="initProgram('denge', this)">Denge</button>
+        </div>
+
+        <div id="p-grid" class="program-display"></div>
+
+        <div class="back-link">
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Ana Sayfaya Dön</a>
+        </div>
+        <div class="pro-upsell">
+            <h3 style="color: white; margin-bottom: 10px;">Daha fazlası için Profesyonel Plan edinin.</h3>
+            <p style="color: var(--text-gray); font-size: 0.9rem;">Kişiye özel diyetisyen desteği ve AI analizlerine sınırsız erişim sağlayın.</p>
+            <a href="programpro.html" class="pro-btn">Profesyonel Plana Geç</a>
+        </div>
+    </main>
+
+    <script>
+        let currentKcal = 0;
+        let activeTarget = 2000;
+
+        const data = {
+            'kilo-ver': {
+                target: 1800,
+                label: "Hedef: Kilo Verme",
+                days: [{
+                    d: "Bugünkü Planın",
+                    meals: [{
+                        n: "Kahvaltı",
+                        f: "Yumurta Beyazı & Lor Peyniri",
+                        k: 300,
+                        p: 25,
+                        c: 5
+                    }, {
+                        n: "Öğle",
+                        f: "Izgara Tavuk & Bol Yeşillik",
+                        k: 400,
+                        p: 45,
+                        c: 10
+                    }, {
+                        n: "Akşam",
+                        f: "Fırın Sebze & Yoğurt",
+                        k: 350,
+                        p: 15,
+                        c: 20
+                    }]
+                }]
+            },
+            'kas-yap': {
+                target: 2800,
+                label: "Hedef: Kas Kütlesi",
+                days: [{
+                    d: "Bugünkü Planın",
+                    meals: [{
+                        n: "Kahvaltı",
+                        f: "Yulaf Lapası & Omlet",
+                        k: 600,
+                        p: 35,
+                        c: 50
+                    }, {
+                        n: "Öğle",
+                        f: "Pirinaç Pilavı & Kırmızı Et",
+                        k: 800,
+                        p: 50,
+                        c: 70
+                    }, {
+                        n: "Akşam",
+                        f: "Tavuklu Makarna",
+                        k: 700,
+                        p: 40,
+                        c: 60
+                    }]
+                }]
+            },
+            'denge': {
+                target: 2200,
+                label: "Hedef: Form Koruma",
+                days: [{
+                    d: "Bugünkü Planın",
+                    meals: [{
+                        n: "Kahvaltı",
+                        f: "Tam Buğday Sandviç",
+                        k: 450,
+                        p: 20,
+                        c: 40
+                    }, {
+                        n: "Öğle",
+                        f: "Sebze Yemeği & Mercimek",
+                        k: 500,
+                        p: 20,
+                        c: 50
+                    }, {
+                        n: "Akşam",
+                        f: "Izgara Balık & Salata",
+                        k: 500,
+                        p: 35,
+                        c: 10
+                    }]
+                }]
+            }
+        };
+
+        function initProgram(type, btn) {
+            const grid = document.getElementById('p-grid');
+            const selected = data[type];
+            activeTarget = selected.target;
+            currentKcal = 0;
+            document.getElementById('goal-label').innerText = selected.label;
+            updateProgressBar();
+
+            document.querySelectorAll('.goal-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            grid.innerHTML = '';
+            selected.days.forEach(day => {
+                let mealHTML = '';
+                day.meals.forEach(m => {
+                    mealHTML += `
+                <div class="meal-box" onclick="toggleMeal(this, '${m.f}', ${m.k})">
+                    <span>${m.n}</span>
+                    <p>${m.f}</p>
+                    <div class="macros">
+                        <span><b>${m.k}</b> kcal</span>
+                        <span><b>P:</b> ${m.p}g</span>
+                        <span><b>K:</b> ${m.c}g</span>
+                    </div>
+                </div>
+            `;
+                });
+                grid.innerHTML += `<div class="day-card"><h3>${day.d}</h3>${mealHTML}</div>`;
+            });
+            grid.classList.add('show');
+        }
+
+        function toggleMeal(el, yemekAdi, kcal) {
+            const isDone = el.classList.toggle('completed');
+            currentKcal += isDone ? kcal : -kcal;
+            if (currentKcal < 0) currentKcal = 0;
+            updateProgressBar();
+
+            if (isDone) {
+                const veri = {
+                    yemek_adi: yemekAdi,
+                    kalori: kcal
+                };
+
+                fetch('http://localhost:3000/api/kalori-ekle', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(veri)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('MySQL Başarıyla Kaydedildi:', data);
+                    })
+                    .catch(error => {
+                        console.error('Veri tabanına kaydedilirken hata oluştu:', error);
+                    });
+            }
+        }
+
+        function updateProgressBar() {
+            const percent = Math.min((currentKcal / activeTarget) * 100, 100);
+            document.getElementById('kcal-text').innerText = `${currentKcal} / ${activeTarget} kcal`;
+            document.getElementById('kcal-bar').style.width = percent + "%";
+        }
+
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const aktifKullanici = localStorage.getItem('aktifKullanici');
+            const userNameSpan = document.getElementById('user-name');
+
+            if (aktifKullanici && userNameSpan) {
+
+                const formatliIsim = aktifKullanici.charAt(0).toUpperCase() + aktifKullanici.slice(1);
+                userNameSpan.innerText = `${formatliIsim} | STANDART`;
+            } else {
+
+                alert("Lütfen önce giriş yapınız!");
+                window.location.href = 'index.html';
+            }
+        });
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+
+        themeToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.body.classList.toggle('light-mode');
+
+            if (document.body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+    </script>
+</body>
+
+</html>

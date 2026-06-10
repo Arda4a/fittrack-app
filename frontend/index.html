@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack | 2026 Diyet & Kalori</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+         :root {
+            --primary-pink: #ff007f;
+            --dark-bg: #0a0a0a;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-gray: #b0b0b0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .bg-blur-circle {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.12;
+        }
+        
+        .circle-1 {
+            background: var(--primary-pink);
+            top: -10%;
+            right: -5%;
+        }
+        
+        .circle-2 {
+            background: #333;
+            bottom: -10%;
+            left: -5%;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .logo-link {
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: var(--primary-pink);
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-pink);
+            transition: 0.3s;
+        }
+        
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+        
+        nav a:hover,
+        nav a.active {
+            color: var(--primary-pink);
+        }
+        
+        .pro-link {
+            border: 1px solid var(--primary-pink);
+            padding: 8px 18px;
+            border-radius: 50px;
+            color: var(--primary-pink) !important;
+            cursor: pointer;
+        }
+        
+        .pro-link:hover {
+            background: var(--primary-pink);
+            color: white !important;
+        }
+        
+        .profile-link {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+        
+        .profile-circle {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.4s;
+            background: var(--glass-bg);
+        }
+        
+        .profile-link:hover .profile-circle {
+            border-color: var(--primary-pink);
+            color: var(--primary-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .pro-modal,
+        .auth-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .pro-modal input,
+        .auth-card input {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+        
+        .auth-card input {
+            text-align: left;
+        }
+        
+        .pro-modal input {
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .pro-modal input:focus,
+        .auth-card input:focus {
+            border-color: var(--primary-pink);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .modal-btn,
+        .submit-btn {
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .btn-confirm,
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-pink), #b30059);
+            color: white;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 127, 0.3);
+        }
+        
+        .btn-retry {
+            background: #333;
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-gray);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .container {
+            padding-top: 150px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, var(--primary-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+        }
+        
+        .service-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary-pink);
+        }
+        
+        .service-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .service-info {
+            padding: 30px;
+            text-align: left;
+        }
+        
+        .service-info h2 {
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-pink), #b30059);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 25px rgba(255, 0, 127, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        #loginError {
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: none;
+            text-align: center;
+        }
+        
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+        
+        .switch-text span {
+            color: var(--primary-pink);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 60px 10% 30px;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 80px;
+        }
+        
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+        }
+        
+        .testimonial-section {
+            margin: 80px 0;
+            text-align: center;
+        }
+        
+        .testimonial-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--primary-pink);
+        }
+        
+        .stars {
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary-pink);
+        }
+        
+        body.light-mode {
+            --dark-bg: #f4f4f4;
+            --glass-bg: rgba(0, 0, 0, 0.05);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-gray: #555;
+            color: #1a1a1a;
+        }
+        
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        body.light-mode .service-card,
+        body.light-mode .testimonial-card {
+            background: rgba(0, 0, 0, 0.03);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-blur-circle circle-1"></div>
+    <div class="bg-blur-circle circle-2"></div>
+
+    <header>
+        <a href="index.html" class="logo-link">
+            <div class="logo">FIT<span>TRACK</span></div>
+        </a>
+        <nav>
+            <a href="index.html" class="active">Ana Sayfa</a>
+            <a href="iletisim.html">İletişim</a>
+            <a href="vizyon.html">Vizyonumuz</a>
+            <a href="#" id="pro-btn" class="pro-link"><i class="fas fa-crown"></i> PRO</a>
+        </nav>
+        <div id="theme-toggle" style="cursor: pointer; margin-right: 20px; font-size: 1.2rem; color: var(--text-gray);">
+            <i class="fas fa-sun" id="theme-icon"></i>
+        </div>
+        <a href="#" class="profile-link" id="profile-btn" title="Giriş Yap / Kayıt Ol">
+            <div class="profile-circle"><i class="fas fa-user"></i></div>
+        </a>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1>FitTrack 2026</h1>
+            <p class="subtitle">Sağlıklı yaşamın geleceğine hoş geldiniz. Hedeflerinize ulaşmak için en modern araçlarla donatıldınız.</p>
+        </section>
+
+        <section class="services">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400">
+                <div class="service-info">
+                    <h2>Kişiselleştirilmiş Diyet</h2>
+                    <p>Yapay zeka destekli analizlerimizle hedeflerinize en uygun beslenme planını oluşturun.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="calories.webp">
+                <div class="service-info">
+                    <h2>Akıllı Kalori Takibi</h2>
+                    <p>Tükettiğiniz her şeyi saniyeler içinde kaydedin ve gelişiminizi izleyin.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400">
+                <div class="service-info">
+                    <h2>Profesyonel Danışmanlık</h2>
+                    <p>Alanında uzman eğitmenlerimizle 7/24 canlı destek alın.</p>
+                </div>
+            </div>
+        </section>
+        <section class="testimonial-section">
+            <h2 style="margin-bottom: 40px;">Kullanıcılarımız Ne Diyor?</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-size: 0.9rem;">"Uygulama arayüzü o kadar sade ki, kalori takibi yapmak artık bir zorunluluk değil, bir keyif."</p>
+                    <div class="user-info">
+                        <div class="avatar">AY</div>
+                        <div style="text-align: left;"><b>Ayşe Y.</b><br><span style="font-size:0.7rem; color:var(--text-gray);">Öğrenci</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-size: 0.9rem;">"Hızlı ve pratik. Spor programımı FitTrack ile takip etmek motivasyonumu zirveye çıkardı."</p>
+                    <div class="user-info">
+                        <div class="avatar">EM</div>
+                        <div style="text-align: left;"><b>Emre M.</b><br><span style="font-size:0.7rem; color:var(--text-gray);">Mühendis</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                    <p style="font-size: 0.9rem;">"Tasarımı harika, karanlık mod gözü yormuyor. Tam istediğim gibi bir diyet asistanı."</p>
+                    <div class="user-info">
+                        <div class="avatar">KA</div>
+                        <div style="text-align: left;"><b>Kaan A.</b><br><span style="font-size:0.7rem; color:var(--text-gray);">Grafiker</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="action-section" style="margin-top: 80px;">
+            <button class="cta-button" id="start-btn">Serüvene Başla</button>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="proModal">
+        <div class="pro-modal">
+            <i class="fas fa-crown" style="font-size: 3rem; color: #ffd700; margin-bottom: 20px;"></i>
+            <h2>PRO Girişi</h2>
+            <p id="modalMsg" style="font-size: 0.9rem; color: var(--text-gray);">Tek kullanımlık şifrenizi giriniz.</p>
+            <input type="password" id="proPassInput" placeholder="Doğrula butonuna basınız." maxlength="4">
+            <div class="modal-buttons">
+                <button class="modal-btn btn-confirm" onclick="checkProPassword()">Doğrula</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="authModal">
+        <div id="loginCard" class="auth-card">
+            <h1 style="font-size: 1.8rem; margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--primary-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hoş Geldin!</h1>
+            <p style="color: var(--text-gray); font-size: 0.85rem; margin-bottom: 20px;">Hesabına giriş yap ve takibe başla</p>
+
+            <form id="loginForm">
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label style="font-size: 0.8rem; color: var(--text-gray); display: block; margin-bottom: 5px;">E-posta Adresi</label>
+                    <input type="email" id="loginEmail" placeholder="ornek@eposta.com" required>
+                </div>
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label style="font-size: 0.8rem; color: var(--text-gray); display: block; margin-bottom: 5px;">Şifre</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <div id="loginError"></div>
+                <button type="submit" class="submit-btn">Giriş Yap</button>
+            </form>
+
+            <p class="switch-text">Hesabın yok mu? <span onclick="window.location.href='kayit.html'">Hemen Kayıt Ol</span></p>
+            <button class="modal-btn btn-cancel" style="width: 100%; margin-top: 15px;" onclick="closeModal('authModal')">Kapat</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="copyright" style="text-align: center;">
+            <p>&copy; 2026 FitTrack. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+
+
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+        });
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        document.getElementById('profile-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            openModal('authModal');
+            document.getElementById('loginEmail').focus();
+        });
+
+        document.getElementById('start-btn').addEventListener('click', function() {
+            openModal('authModal');
+            document.getElementById('loginEmail').focus();
+        });
+
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const errorMsg = document.getElementById('loginError');
+
+            errorMsg.style.display = 'block';
+            errorMsg.style.color = '#00ff88';
+            errorMsg.innerText = 'Giriş başarılı! Yönlendiriliyorsunuz...';
+
+
+            setTimeout(() => {
+                window.location.href = 'program.html';
+            }, 1000);
+        });
+
+
+        let attemptCount = 0;
+        const MAX_ATTEMPTS = 3;
+        const CORRECT_PASSWORD = "";
+
+        document.getElementById('pro-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            openModal('proModal');
+            document.getElementById('proPassInput').focus();
+        });
+
+        function checkProPassword() {
+            const input = document.getElementById('proPassInput');
+            const msg = document.getElementById('modalMsg');
+
+            if (input.value === CORRECT_PASSWORD) {
+                window.location.href = 'pro.html';
+            } else {
+                attemptCount++;
+                input.value = '';
+                if (attemptCount >= MAX_ATTEMPTS) {
+                    alert("Ard arda hatalı giriş yaptınız, bir süre sonra tekrar deneyiniz.");
+                    closeModal('proModal');
+                } else {
+                    msg.innerText = `Yanlış giriş yaptınız! Kalan hak: ${MAX_ATTEMPTS - attemptCount}`;
+                    msg.style.color = "#ff4d4d";
+                }
+            }
+        }
+
+        function resetCode() {
+            alert("Yeni kod e-posta adresinize gönderildi.");
+            attemptCount = 0;
+            document.getElementById('modalMsg').innerText = "Yeni kod gönderildi. Lütfen giriniz.";
+            document.getElementById('modalMsg').style.color = "var(--text-gray)";
+        }
+    </script>
+</body>
+
+</html>

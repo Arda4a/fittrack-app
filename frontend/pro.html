@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack PRO | Ayrıcalıklı Dünya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .testimonial-section {
+            margin: 80px 0;
+            text-align: left;
+        }
+        
+        .testimonial-section h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        
+        .testimonial-slider::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .testimonial-card {
+            min-width: 320px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 20px;
+            scroll-snap-align: start;
+            transition: 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--premium-gold);
+        }
+        
+        .stars {
+            color: var(--premium-gold);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+         :root {
+            --premium-gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --dark-bg: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --text-gray: #a0a0a0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .bg-blur-circle {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .circle-1 {
+            background: var(--premium-gold);
+            top: -15%;
+            right: -10%;
+        }
+        
+        .circle-2 {
+            background: #1a1a1a;
+            bottom: -15%;
+            left: -10%;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--premium-gold);
+        }
+        
+        .pro-badge {
+            background: var(--premium-gold);
+            color: black;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        
+        .container {
+            padding: 180px 5% 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .premium-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff 30%, var(--premium-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+        }
+        
+        .pro-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 50px 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            transition: 0.5s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--premium-gold);
+            box-shadow: 0 15px 40px var(--gold-glow);
+        }
+        
+        .card i {
+            font-size: 3rem;
+            color: var(--premium-gold);
+            margin-bottom: 25px;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        
+        .action-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .pro-start-btn {
+            background: linear-gradient(135deg, var(--premium-gold), #b8860b);
+            color: black;
+            border: none;
+            padding: 20px 70px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px var(--gold-glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .pro-start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 45px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(135deg, #fff, var(--premium-gold));
+        }
+        
+        .back-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .back-btn:hover {
+            border-color: var(--premium-gold);
+            color: var(--premium-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .premium-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-blur-circle circle-1"></div>
+    <div class="bg-blur-circle circle-2"></div>
+
+    <header>
+        <a href="index.html" class="logo">FIT<span>TRACK</span> <span class="pro-badge">PRO</span></a>
+        <div style="color: var(--premium-gold); font-size: 0.9rem; font-weight: 600; letter-spacing: 1px;">PREMIUM ÜYE PANELİ</div>
+    </header>
+
+    <main class="container">
+        <h1 class="premium-title">Sınırları Ortadan Kaldırdık</h1>
+        <p class="subtitle">FitTrack PRO ile sağlığın ve teknolojinin buluştuğu noktadasınız. Tüm ayrıcalıklar sizin için aktif edildi.</p>
+
+        <div class="pro-cards">
+            <div class="card">
+                <i class="fas fa-microchip"></i>
+                <h3>Yapay Zeka Diyeti</h3>
+                <p>Yapay zekayla iç içe, kendi vücut verilerine göre optimize edilmiş diyet programını oluştur.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-eye-slash"></i>
+                <h3>Reklamsız Deneyim</h3>
+                <p>Uygulama içinde hiçbir reklamla karşılaşmadan sadece hedeflerine odaklanarak vakit geçir.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-bolt"></i>
+                <h3>İşlemde Öncelik</h3>
+                <p>Verilerin en hızlı sunucularda işlenir, tüm analiz raporların saniyeler içinde kapına gelir.</p>
+            </div>
+        </div>
+        <div class="testimonial-section">
+            <h2>PRO Kullanıcı Deneyimleri</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Yapay zeka analizleri sayesinde spor salonundaki verimim %40 arttı. Kesinlikle vazgeçilmez!"</p>
+                    <div class="user-info">
+                        <div class="avatar">MK</div>
+                        <div><b>Mert K.</b><br><span style="font-size:0.8rem; color:gray;">Fitness Tutkunu</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Reklamsız olması odaklanmamı çok kolaylaştırdı. Premium özellikler her kuruşuna değer."</p>
+                    <div class="user-info">
+                        <div class="avatar">SE</div>
+                        <div><b>Selin E.</b><br><span style="font-size:0.8rem; color:gray;">Yoga Eğitmeni</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p>"Diyetisyenimle senkronize çalışan yapısı, beslenme düzenimi oturtmamda büyük rol oynadı."</p>
+                    <div class="user-info">
+                        <div class="avatar">AD</div>
+                        <div><b>Ali D.</b><br><span style="font-size:0.8rem; color:gray;">Yazılımcı</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Verilerimin bu kadar hızlı işlenmesi beni şaşırttı. Profesyonel bir uygulama arayanlara öneririm."</p>
+                    <div class="user-info">
+                        <div class="avatar">BÇ</div>
+                        <div><b>Buse Ç.</b><br><span style="font-size:0.8rem; color:gray;">Diyetisyen</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Tam aradığım şeydi. Hem sade hem de çok işlevsel. Artık kendimi daha iyi hissediyorum."</p>
+                    <div class="user-info">
+                        <div class="avatar">TK</div>
+                        <div><b>Tolga K.</b><br><span style="font-size:0.8rem; color:gray;">Girişimci</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="action-area">
+            <a href="programpro.html" style="text-decoration: none;">
+                <button class="pro-start-btn">Haydi Başlayalım</button>
+            </a>
+
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Ana Sayfaya Dön
+            </a>
+        </div>
+    </main>
+
+    <footer style="padding: 50px; text-align: center; opacity: 0.5; font-size: 0.8rem;">
+        &copy; 2026 FitTrack PRO Exclusive. Sağlıklı yaşamın elit dünyası.
+    </footer>
+
+</body>
+
+</html>
